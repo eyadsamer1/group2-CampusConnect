@@ -20,7 +20,7 @@
 5. **Create post inside a joined community** — `CreatePostPage.jsx`; blocked with a message if the user hasn't joined that community.
 6. **Comments in order + add comment** — `commentService.getCommentsByPost` sorts oldest-first; `PostDetailPage.jsx` comment form.
 7. **Delete only own posts/comments** — delete buttons in `PostCard`, `CommentItem`, `ProfilePage` are only rendered when `user.is_admin || row.user_id === user.id`; `postService`/`commentService` re-check authorization before deleting.
-8. **Interactions recorded in the mock layer** — `interactionService.recordInteraction` is called on join (`communityService.joinCommunity`), view (`postService.getPostById`), and comment (`commentService.createComment`).
+8. **Interactions recorded in the database** — as of Milestone 3, this happens server-side: `backend/src/utils/recordInteraction.js` writes a row on join (`POST /api/communities/:id/join`), view (`GET /api/posts/:id`), and comment (`POST /api/posts/:id/comments`). The frontend's old `interactionService.recordInteraction` is now a no-op (see `frontend/README.md`).
 9. **Recommendations differ per user** — `recommendationService` scores candidates from each user's own joined communities + interaction history; try logging in as different seeded users to see this.
 10. **Distinct empty states** — `components/EmptyState.jsx`, used for empty community lists, empty post feeds, empty comment threads, and empty recommendation panels.
 

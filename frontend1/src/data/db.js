@@ -1,6 +1,12 @@
-// The mock data layer for CampusConnect.
+// DEPRECATED as of Milestone 3 — nothing in src/services imports this file
+// anymore, now that a real Express/Postgres backend exists (see
+// src/services/apiClient.js). Left in place, unused, in case you want to
+// develop the frontend offline without the backend running; it is not part
+// of the live data path.
 //
-// This stands in for the Milestone 3 Express/Postgres API. It is intentionally
+// The mock data layer for CampusConnect (Milestone 2).
+//
+// This stood in for the Milestone 3 Express/Postgres API. It is intentionally
 // shaped like the real Milestone 1 schema (same table names, same columns,
 // same relationships) so that swapping this module out for real `fetch()`
 // calls later should not require reshaping any component code.
